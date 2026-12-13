@@ -5,15 +5,11 @@ import (
 	"strings"
 )
 
-func check(err error) {
+func Linify(file string) []string {
+	bytes, err := os.ReadFile(file)
 	if err != nil {
 		panic(err)
 	}
-}
-
-func Linify(file string) []string {
-	bytes, err := os.ReadFile(file)
-	check(err)
 
 	text := string(bytes)
 

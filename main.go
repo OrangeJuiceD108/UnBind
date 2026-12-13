@@ -10,5 +10,5 @@ func main() {
 	args := os.Args[1:]
 
 	lines := pipeline.Linify(args[0])
-	lines = pipeline.Clip(lines)
+	pipeline.Clip(lines)
 }

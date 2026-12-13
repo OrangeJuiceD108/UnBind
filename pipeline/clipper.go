@@ -1,13 +1,16 @@
 package pipeline
 
 import (
+	"slices"
 	"strings"
 )
 
-func Clip(lines []string) []string {
+func Clip(in []string) {
+	lines := slices.Clone(in)
 	out := make([]string, 0, len(lines))
+
 	for _, line := range lines {
-		strings.Trim(line, " ")
+		line = strings.Trim(line, " ")
 		if strings.HasPrefix(line, "\\pagebreak") || strings.HasPrefix(line, "\\columnbreak") {
 			continue
 		}
@@ -16,5 +19,6 @@ func Clip(lines []string) []string {
 		}
 		out = append(out, line)
 	}
-	return out
+
+	in = out
 }
