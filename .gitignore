@@ -1,0 +1,13 @@
+# Compiled binaries
+my-project
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Test binaries and coverage
+*.test
+*.out
+
+# Go workspace files
+go.work
