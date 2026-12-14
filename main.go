@@ -11,4 +11,6 @@ func main() {
 
 	lines := pipeline.Linify(args[0])
 	pipeline.Clip(lines)
+	pipeline.HeadHunt(lines)
+	pipeline.Table(lines)
 }
