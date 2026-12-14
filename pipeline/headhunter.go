@@ -16,33 +16,34 @@ func HeadHunt(lines []string) {
 }
 
 func ParseHeader(lines []string, ind int) {
-	if strings.HasPrefix(lines[ind], "#####") {
-		lines[ind] = minorHeader(lines[ind])
-		return
+	prefix := lines[ind][0:5]
+	cnt := strings.Count(prefix, "#")
+
+	str := ""
+	switch cnt {
+	case 1:
+		str = strings.Replace(str, "# ", "\\chapter{", 1)
+	case 2:
+		str = strings.Replace(str, "## ", "\\section{", 1)
+	case 3:
+		str = strings.Replace(str, "### ", "\\DndFeatHeader{", 1)
+	case 4:
+		str = strings.Replace(str, "#### ", "\\subclassHeader{", 1)
+	case 5:
+		str = strings.Replace(str, "##### ", "\\minorHeader{", 1)
 	}
-	if strings.HasPrefix(lines[ind], "####") {
-		str, subtext := subSubHeader(lines[ind : ind+3])
-		lines[ind] = str
-		if subtext {
-			lines = slices.Delete(lines, ind+1, ind+3)
-		}
-		return
+	str += "}"
+
+	subtext := getSubtext(lines, ind)
+	if subtext {
+		lines = slices.Delete(lines, ind+1, ind+4)
 	}
 }
 
-func minorHeader(str string) string {
-	str = strings.Replace(str, "##### ", "\\minorHeader{", 1)
-	str += "}"
-	return str
-}
-
-func subSubHeader(lines []string) (string, bool) {
-	str := strings.Replace(lines[0], "#### ", "\\subclassHeader{", 1)
-	str += "}"
-
-	if strings.Trim(lines[1], " ") == "___" {
-		str += "[" + strings.Trim(lines[2], "*") + "]"
-		return str, true
+func getSubtext(lines []string, ind int) bool {
+	if strings.Trim(lines[ind+3], " ") == "___" {
+		lines[ind] += "[" + strings.Trim(lines[ind+1], "*") + "]"
+		return true
 	}
-	return str, false
+	return false
 }
